@@ -1,0 +1,10 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-label="Foldren"
+>
+  <rect width="64" height="64" rx="14" fill="#1e1e1c" />
+  <path d="M18 12h25v7H25v7h13v7H25v15h-7V12z" fill="#ffffff" />
+  <rect x="15" y="52" width="34" height="4" fill="#ffffff" />
+</svg>

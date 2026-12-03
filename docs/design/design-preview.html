@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foldren — Design system</title>
+    <style>
+      :root {
+        color-scheme: light;
+
+        --background: #ffffff;
+        --foreground: #141311;
+        --card: #ffffff;
+        --card-foreground: #141311;
+        --popover: #ffffff;
+        --popover-foreground: #141311;
+        --primary: #1e1e1c;
+        --primary-foreground: #f2efe8;
+        --secondary: #f5f5f5;
+        --secondary-foreground: #1e1e1c;
+        --muted: #f5f5f3;
+        --muted-foreground: #6b6b6b;
+        --accent: #f2f1ed;
+        --accent-foreground: #1e1e1c;
+        --destructive: #b42318;
+        --border: #e2ded4;
+        --input: #e0ddd6;
+        --ring: #b8b3a8;
+        --brand: #2f6bff;
+        --brand-foreground: #ffffff;
+        --brand-soft: #eef3ff;
+        --ink: #141311;
+        --paper: #f2efe8;
+        --sand: #f5f5f5;
+        --line: #e2ded4;
+        --stone: #8a857c;
+        --stone-ink: #6e6a62;
+        --control-border: #8a857c;
+
+        --radius: 0.75rem;
+        --radius-sm: calc(var(--radius) * 0.5);
+        --radius-md: calc(var(--radius) * 0.75);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.35);
+        --radius-2xl: calc(var(--radius) * 1.75);
+
+        --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .dark {
+        color-scheme: dark;
+
+        --background: #121211;
+        --foreground: #f4f2ed;
+        --card: #1a1a19;
+        --card-foreground: #f4f2ed;
+        --primary: #f4f2ed;
+        --primary-foreground: #1a1a19;
+        --secondary: #242422;
+        --secondary-foreground: #f4f2ed;
+        --muted: #242422;
+        --muted-foreground: #a3a099;
+        --accent: #262624;
+        --accent-foreground: #f4f2ed;
+        --destructive: #f27b6e;
+        --border: rgb(255 255 255 / 12%);
+        --input: rgb(255 255 255 / 16%);
+        --ring: #57544d;
+        --brand: #6d97ff;
+        --brand-foreground: #10131c;
+        --brand-soft: #1a2337;
+        --ink: #f4f2ed;
+        --paper: #1a1a19;
+        --sand: #1a1a19;
+        --line: rgb(255 255 255 / 12%);
+        --stone: #a3a099;
+        --stone-ink: #b8b5ac;
+        --control-border: rgb(255 255 255 / 40%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: Geist, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      code,
+      .mono {
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+
+      .shell {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+
+      header.top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--muted-foreground);
+      }
+
+      h1 {
+        margin: 12px 0 0;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+
+      .intro {
+        margin: 10px 0 0;
+        max-width: 620px;
+        color: var(--muted-foreground);
+        font-size: 14px;
+      }
+
+      button.theme {
+        flex: none;
+        height: 44px;
+        padding: 0 20px;
+        border: 1px solid var(--control-border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.theme:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--brand);
+      }
+
+      section {
+        margin-top: 44px;
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .section-note {
+        margin: 0 0 20px;
+        color: var(--muted-foreground);
+        font-size: 13px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .swatches {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      .chip {
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border: 1px solid var(--control-border);
+        border-radius: 10px;
+      }
+
+      .swatch .name {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--ink);
+      }
+
+      .swatch .value {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        color: var(--muted-foreground);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .panel {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+      }
+
+      .panel h3 {
+        margin: 0 0 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted-foreground);
+      }
+
+      .type-row {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .type-row:last-child {
+        border-bottom: 0;
+      }
+
+      .type-row .meta {
+        width: 150px;
+        flex: none;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--muted-foreground);
+      }
+
+      .type-row .sample {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+
+      .space-scale {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .space-step {
+        text-align: center;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 10px;
+        color: var(--muted-foreground);
+      }
+
+      .space-bar {
+        display: block;
+        width: 28px;
+        margin: 0 auto 6px;
+        border-radius: 4px 4px 0 0;
+        background: var(--sand);
+        border: 1px solid var(--line);
+      }
+
+      .radius-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .radius-box {
+        display: grid;
+        width: 88px;
+        height: 64px;
+        place-items: center;
+        border: 1px solid var(--control-border);
+        background: var(--sand);
+        color: var(--muted-foreground);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 11px;
+      }
+
+      .demo-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+      }
+
+      .demo-card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 22px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .demo-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--stone);
+      }
+
+      .demo-card h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .demo-card-head p {
+        margin: 4px 0 0;
+        color: var(--muted-foreground);
+        font-size: 12px;
+      }
+
+      .demo-card-body {
+        padding: 20px 24px 24px;
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        line-height: 1.0625rem;
+        color: var(--muted-foreground);
+      }
+
+      input {
+        width: 100%;
+        height: 48px;
+        padding: 0 20px;
+        border: 1px solid var(--control-border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+      }
+
+      input[readonly] {
+        background: var(--card);
+        color: var(--ink);
+      }
+
+      .hint {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+
+      .hint a {
+        color: var(--ink);
+        text-underline-offset: 4px;
+      }
+
+      .pill {
+        display: inline-flex;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .pill:hover {
+        background: color-mix(in srgb, var(--primary) 90%, transparent);
+      }
+
+      .pill:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      .error {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--destructive);
+      }
+
+      .error-panel {
+        margin: 0 0 20px;
+        color: var(--destructive);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .rules {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted-foreground);
+        font-size: 14px;
+      }
+
+      .rules li + li {
+        margin-top: 8px;
+      }
+
+      .rules strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      @media (max-width: 640px) {
+        .demo-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        header.top {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Foldren / storefront</p>
+          <h1>Design system</h1>
+          <p class="intro">
+            Current-state audit of what the storefront renders. Source of truth:
+            <code>src/app/globals.css</code>; authored intent lives in
+            <code>design-system/foldren/</code>. Toggle the theme to inspect the
+            reserved dark tokens.
+          </p>
+        </div>
+        <button class="theme" id="theme" type="button">Switch to dark</button>
+      </header>
+
+      <section>
+        <h2>Colour</h2>
+        <p class="section-note">
+          Warm neutral pairs carry the UI. Brand blue is for focus rings, dots, progress and hover underlines; links stay ink on paper.
+        </p>
+        <div class="grid swatches" id="swatches"></div>
+      </section>
+
+      <section>
+        <h2>Typography &amp; rhythm</h2>
+        <p class="section-note">Geist for everything, Geist Mono for token names and code.</p>
+        <div class="split">
+          <div class="panel">
+            <h3>Type scale</h3>
+            <div class="type-row"><span class="meta">11px / 500 / .16em</span><span class="sample eyebrow">Account</span></div>
+            <div class="type-row"><span class="meta">12px / label</span><span class="sample" style="font-size:12px">Full name</span></div>
+            <div class="type-row"><span class="meta">14px / body</span><span class="sample" style="font-size:14px">Used for your account and order confirmations.</span></div>
+            <div class="type-row"><span class="meta">15px / prose</span><span class="sample" style="font-size:15px;line-height:1.75">Long-form copy uses a relaxed line height.</span></div>
+            <div class="type-row"><span class="meta">16px / 500 / -.02em</span><span class="sample" style="font-size:16px;font-weight:500;letter-spacing:-.02em">Personal details</span></div>
+            <div class="type-row"><span class="meta">18px / 500 / -.02em</span><span class="sample" style="font-size:18px;font-weight:500;letter-spacing:-.02em">Section heading</span></div>
+            <div class="type-row"><span class="meta">32px / 600 / -.04em</span><span class="sample" style="font-size:32px;font-weight:600;letter-spacing:-.04em">Settings</span></div>
+          </div>
+          <div class="panel">
+            <h3>Spacing (rem based)</h3>
+            <div class="space-scale" id="spacing"></div>
+            <h3 style="margin-top:28px">Radius</h3>
+            <div class="radius-row" id="radii"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Components</h2>
+        <p class="section-note">
+          One action pill, one input shape, one card shell. Every Settings and sign-in field uses the same 48px pill. Borders use <code>--control-border</code> on fields and <code>--line</code> on decoration.
+        </p>
+        <div class="split">
+          <div class="panel">
+            <h3>Card, inputs and action</h3>
+            <div class="demo-card">
+              <div class="demo-card-head">
+                <span class="demo-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                </span>
+                <div>
+                  <h3>Personal details</h3>
+                  <p>Used for your account, order confirmations, and support.</p>
+                </div>
+              </div>
+              <div class="demo-card-body">
+                <div class="demo-grid">
+                  <div class="field">
+                    <label for="demo-name">Full name</label>
+                    <input id="demo-name" type="text" value="Example Name" />
+                  </div>
+                  <div class="field">
+                    <label for="demo-phone">Phone number — optional</label>
+                    <input id="demo-phone" type="tel" placeholder="Optional" />
+                  </div>
+                  <div class="field full">
+                    <label for="demo-email">Email address</label>
+                    <input id="demo-email" type="email" value="name@example.com" readonly />
+                    <p class="hint">Email changes are handled by support. <a href="#rules">Contact support</a>.</p>
+                  </div>
+                </div>
+                <p style="margin:20px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+                  <button class="pill" type="button">Save changes</button>
+                  <button class="pill" type="button" disabled>Disabled</button>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Field, feedback and sign-in input</h3>
+            <label for="demo-signin">Email (sign-in variant)</label>
+            <input id="demo-signin" type="email" placeholder="m@example.com" />
+            <p class="error" id="demo-error" role="alert">Use at least 10 characters.</p>
+            <div class="error-panel" role="alert">Could not save your settings.</div>
+            <p class="section-note" style="margin:0">Settings save feedback is plain red text; <code>role="alert"</code> and the written message carry the error. Focus uses a 2px solid brand ring with a 2px surface offset — never a tinted ring.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>Rules</h2>
+        <ul class="rules">
+          <li><strong>Neutrals first.</strong> <code>--ink</code>, <code>--paper</code>, <code>--line</code> and <code>--sand</code> build surfaces; <code>--brand</code> is an accent, not a background.</li>
+          <li><strong>Borders have jobs.</strong> <code>--line</code> is 1.34:1 decoration and must not outline an input. Use <code>--control-border</code> for control boundaries (3.67:1 on white).</li>
+          <li><strong>Shape by role.</strong> Actions and every form input are pills; cards are 16–21px rounded rectangles. Save errors are plain text.</li>
+          <li><strong>Focus is never removed.</strong> Every interactive element keeps <code>.focus-ring</code> or an equivalent 2px brand ring.</li>
+          <li><strong>Motion is quiet.</strong> One easing curve, short entrances, and a hard reduced-motion override. No scroll-triggered decoration on forms.</li>
+          <li><strong>Keep the pair.</strong> Any new token must be defined in both light and dark themes in <code>globals.css</code>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      const swatchNames = [
+        "--ink", "--paper", "--sand", "--line", "--control-border",
+        "--stone", "--stone-ink", "--muted-foreground", "--primary",
+        "--primary-foreground", "--brand", "--brand-soft", "--destructive"
+      ];
+
+      const spacing = ["0", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16"];
+      const spacingPx = { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64 };
+      const radii = [
+        ["sm", "var(--radius-sm)"], ["md", "var(--radius-md)"],
+        ["lg", "var(--radius-lg)"], ["xl", "var(--radius-xl)"],
+        ["2xl", "var(--radius-2xl)"], ["pill", "999px"]
+      ];
+
+      function render() {
+        const styles = getComputedStyle(document.documentElement);
+        document.getElementById("swatches").innerHTML = swatchNames.map((name) => {
+          const value = styles.getPropertyValue(name).trim();
+          return `<div class="swatch"><span class="chip" style="background:${value}"></span><span><span class="name">${name}</span><span class="value">${value}</span></span></div>`;
+        }).join("");
+
+        document.getElementById("spacing").innerHTML = spacing.map((step) => {
+          const px = spacingPx[step];
+          return `<div class="space-step"><span class="space-bar" style="height:${Math.max(px, 2)}px"></span>${step} · ${px}</div>`;
+        }).join("");
+
+        document.getElementById("radii").innerHTML = radii.map(([name, value]) => {
+          return `<div class="radius-box" style="border-radius:${value}">${name}</div>`;
+        }).join("");
+      }
+
+      const button = document.getElementById("theme");
+      button.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        button.textContent = dark ? "Switch to light" : "Switch to dark";
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

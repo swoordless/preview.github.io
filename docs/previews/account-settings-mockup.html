@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foldren — Account settings mockup</title>
+    <style>
+      :root {
+        --ink: #141311;
+        --paper: #f2efe8;
+        --line: #e2ded4;
+        --control: #8a857c;
+        --muted: #6b6b6b;
+        --brand: #2f6bff;
+        --white: #ffffff;
+        --radius: 0.75rem;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Geist, "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+          BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: rgb(255 255 255 / 92%);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        height: 64px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .wordmark {
+        font-size: 19px;
+        font-weight: 650;
+        letter-spacing: -0.045em;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        text-transform: uppercase;
+        background: var(--white);
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .signout {
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 550;
+      }
+
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 36px 24px 72px;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .side nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 550;
+      }
+
+      .nav-link.active {
+        background: #1e1e1c;
+        color: #f2efe8;
+        border-color: #1e1e1c;
+      }
+
+      .nav-link svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        stroke: currentColor;
+      }
+
+      .side-card {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--white);
+        padding: 16px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .side-card p:not(.eyebrow) {
+        margin: 10px 0 0;
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .side-card .email {
+        color: var(--ink);
+        font-weight: 550;
+        word-break: break-all;
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      .page-head {
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        margin: 8px 0 0;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        font-weight: 600;
+      }
+
+      .page-head > p:last-child {
+        margin: 12px 0 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .preview-note {
+        margin-bottom: 18px;
+        border: 1px solid #c9d9ff;
+        background: #eef3ff;
+        color: #1d3d8f;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--white);
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+
+      .card-head {
+        display: flex;
+        gap: 14px;
+        padding: 22px 22px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--paper);
+      }
+
+      .icon-box svg {
+        width: 17px;
+        height: 17px;
+        stroke: #8a857c;
+      }
+
+      .card-head h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+      }
+
+      .card-head p {
+        margin: 5px 0 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .card-body {
+        padding: 22px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .field {
+        min-width: 0;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="tel"],
+      select {
+        width: 100%;
+        height: 48px;
+        border: 1px solid var(--control);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--ink);
+        padding: 0 20px;
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+      }
+
+      input[readonly] {
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px rgb(47 107 255 / 16%);
+      }
+
+      .hint {
+        margin: 7px 0 0;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .hint a {
+        color: var(--ink);
+        text-underline-offset: 3px;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+      }
+
+      .checkbox-row input {
+        width: 16px;
+        height: 16px;
+        margin: 1px 0 0;
+        accent-color: #1e1e1c;
+      }
+
+      .checkbox-row span {
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .checkbox-row strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .checkbox-row small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .status {
+        margin-right: auto;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      button {
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid #1e1e1c;
+        padding: 0 20px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #1e1e1c;
+        color: #f2efe8;
+      }
+
+      button.secondary {
+        background: var(--white);
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      .security-note {
+        margin-top: 16px;
+        border-left: 2px solid var(--brand);
+        padding-left: 12px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      footer.decision {
+        margin-top: 24px;
+        border: 1px dashed var(--control);
+        border-radius: 16px;
+        padding: 16px 18px;
+        background: rgb(255 255 255 / 55%);
+      }
+
+      footer.decision strong {
+        font-size: 12px;
+      }
+
+      footer.decision p {
+        margin: 7px 0 0;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .shell {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding-top: 24px;
+        }
+
+        .side nav {
+          flex-direction: row;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+
+        .nav-link {
+          flex: none;
+        }
+
+        .side-card {
+          display: none;
+        }
+
+        .topbar-right span:first-child {
+          display: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .topbar-inner,
+        .shell {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card-head,
+        .card-body {
+          padding: 18px;
+        }
+
+        .actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .status {
+          margin-right: 0;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="wordmark">Foldren</span>
+          <span class="pill">Settings</span>
+        </div>
+        <div class="topbar-right">
+          <span>alex@example.com</span>
+          <button class="signout" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="side">
+        <nav aria-label="Account">
+          <a class="nav-link active" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            Settings
+          </a>
+          <a class="nav-link" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16v13H4z" />
+              <path d="M8 7V4h8v3" />
+            </svg>
+            Orders
+          </a>
+          <a class="nav-link" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16l-1.5 12h-13z" />
+              <path d="M9 10h6" />
+            </svg>
+            Checkout
+          </a>
+          <a class="nav-link" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h16v11H8l-4 4z" />
+            </svg>
+            Support
+          </a>
+        </nav>
+
+        <div class="side-card">
+          <p class="eyebrow">Signed in as</p>
+          <p class="email">alex@example.com</p>
+          <p>Member since March 2026</p>
+        </div>
+      </aside>
+
+      <main>
+        <div class="page-head">
+          <p class="eyebrow">Account</p>
+          <h1>Settings</h1>
+          <p>
+            Manage the details on your account, the address we ship to, and the
+            password you use to sign in.
+          </p>
+        </div>
+
+        <div class="preview-note">
+          <strong>Preview mockup.</strong> Nothing here is connected to the real
+          account yet. This shows the proposed layout before implementation.
+        </div>
+
+        <section class="card" aria-labelledby="personal-heading">
+          <div class="card-head">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="personal-heading">Personal details</h2>
+              <p>Used for your account, order confirmations, and support.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" value="Alex Morgan" />
+              </div>
+              <div class="field">
+                <label for="phone">Phone number — optional</label>
+                <input id="phone" type="tel" value="+1 555 0182" />
+              </div>
+              <div class="field full">
+                <label for="email">Email address</label>
+                <input id="email" type="email" value="alex@example.com" readonly />
+                <p class="hint">
+                  Email changes are handled by support so we can verify ownership.
+                  <a href="mailto:contact@foldren.store">Contact support</a>
+                </p>
+              </div>
+            </div>
+            <div class="actions">
+              <span class="status">Last updated 12 March 2026</span>
+              <button type="button">Save changes</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="address-heading">
+          <div class="card-head">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="address-heading">Shipping address</h2>
+              <p>
+                Saved securely on your account. Checkout can fill these fields for
+                you, and you can still edit them per order.
+              </p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid">
+              <div class="field">
+                <label for="first">First name</label>
+                <input id="first" type="text" value="Alex" />
+              </div>
+              <div class="field">
+                <label for="last">Last name</label>
+                <input id="last" type="text" value="Morgan" />
+              </div>
+              <div class="field full">
+                <label for="line1">Address line 1</label>
+                <input id="line1" type="text" value="12 Mercer Street" />
+              </div>
+              <div class="field full">
+                <label for="line2">Address line 2 — optional</label>
+                <input id="line2" type="text" value="Apt 4B" />
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" type="text" value="Brooklyn" />
+              </div>
+              <div class="field">
+                <label for="region">State / region</label>
+                <input id="region" type="text" value="NY" />
+              </div>
+              <div class="field">
+                <label for="postal">Postal code</label>
+                <input id="postal" type="text" value="11201" />
+              </div>
+              <div class="field">
+                <label for="country">Country</label>
+                <select id="country">
+                  <option selected>United States</option>
+                  <option>Canada</option>
+                  <option>France</option>
+                  <option>Morocco</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" checked />
+              <span>
+                <strong>Use this as my default shipping address</strong>
+                <small>Recommended — prefills checkout, but every order stays editable.</small>
+              </span>
+            </label>
+
+            <div class="actions">
+              <span class="status">Used for delivery and shipping quotes.</span>
+              <button class="secondary" type="button">Clear</button>
+              <button type="button">Save address</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="password-heading">
+          <div class="card-head">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="password-heading">Password</h2>
+              <p>
+                Use at least 10 characters. Updating it signs out every session and
+                sends a security notice to your email.
+              </p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid">
+              <div class="field full">
+                <label for="current">Current password</label>
+                <input id="current" type="password" placeholder="Enter current password" />
+              </div>
+              <div class="field">
+                <label for="new">New password</label>
+                <input id="new" type="password" placeholder="At least 10 characters" />
+              </div>
+              <div class="field">
+                <label for="confirm">Confirm new password</label>
+                <input id="confirm" type="password" placeholder="Repeat new password" />
+              </div>
+            </div>
+            <p class="security-note">
+              For accounts created with Google, password setup would appear here only
+              after you choose to add one.
+            </p>
+            <div class="actions">
+              <span class="status">Signed in with email and password.</span>
+              <button type="button">Update password</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="decision">
+          <strong>One decision before implementation</strong>
+          <p>
+            Should the saved address become the default address that checkout
+            prefills? The mockup assumes yes, with per-order overrides still allowed.
+            If you prefer, it can be stored only for reference and never touch
+            checkout.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

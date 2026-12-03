@@ -1,0 +1,608 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  Foldren design tokens                                                       */
+/*                                                                            */
+/*  shadcn/ui expects a specific set of semantic tokens. We keep every one of */
+/*  them (so generated components keep working) and add brand-specific tokens  */
+/*  on top. Note that `--accent` is shadcn's hover surface, NOT the brand      */
+/*  blue, which lives in `--brand`.                                            */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-geist-sans);
+  --font-heading: var(--font-geist-sans);
+
+  /* Brand scale */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+
+  /* Warm neutrals used across the storefront */
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-stone: var(--stone);
+  --color-stone-ink: var(--stone-ink);
+  --color-control: var(--control-border);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Motion: one shared easing curve keeps the whole site feeling related. */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-fade-up: fade-up 0.7s var(--ease-out-quint) both;
+  --animate-fade-in: fade-in 0.5s var(--ease-out-quint) both;
+  --animate-page-enter: page-enter 0.42s var(--ease-out-quint) both;
+  --animate-line-up: line-up 0.9s var(--ease-out-quint) both;
+  --animate-accordion-down: accordion-down 0.28s var(--ease-out-quint);
+  --animate-accordion-up: accordion-up 0.22s var(--ease-out-quint);
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Hero headline lines rise out of a clipped line box. */
+  @keyframes line-up {
+    from {
+      transform: translateY(110%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Route transition. Exit is intentionally not animated. */
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scroll-driven header progress. Ignored where unsupported. */
+  @keyframes scroll-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Base UI measures the panel and exposes its height, so the accordion can
+     animate between 0 and the real content height. */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--accordion-panel-height);
+      opacity: 1;
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--accordion-panel-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #141311;
+
+  --card: #ffffff;
+  --card-foreground: #141311;
+  --popover: #ffffff;
+  --popover-foreground: #141311;
+
+  --primary: #1e1e1c;
+  --primary-foreground: #f2efe8;
+
+  --secondary: #f5f5f5;
+  --secondary-foreground: #1e1e1c;
+
+  --muted: #f5f5f3;
+  --muted-foreground: #6b6b6b;
+
+  --accent: #f2f1ed;
+  --accent-foreground: #1e1e1c;
+
+  --destructive: #b42318;
+  --border: #e2ded4;
+  --input: #e0ddd6;
+  --ring: #b8b3a8;
+
+  --brand: #2f6bff;
+  --brand-foreground: #ffffff;
+  --brand-soft: #eef3ff;
+
+  --ink: #141311;
+  --paper: #f2efe8;
+  --sand: #f5f5f5;
+  --line: #e2ded4;
+  --stone: #8a857c;
+  /* Small tertiary text. `--stone` is only 3.67:1 on white, which is fine for
+     icons but fails body contrast, so 11px labels use this darker step. */
+  --stone-ink: #6e6a62;
+  /* Boundary of interactive controls. WCAG 1.4.11 wants 3:1 against the
+     surface; `--line` is decoration at 1.34:1 and must not outline a field. */
+  --control-border: #8a857c;
+
+  --chart-1: #1e1e1c;
+  --chart-2: #2f6bff;
+  --chart-3: #b8b3a8;
+  --chart-4: #d8d3c8;
+  --chart-5: #e7e4dd;
+
+  --radius: 0.75rem;
+
+  --sidebar: #f2efe8;
+  --sidebar-foreground: #181818;
+  --sidebar-primary: #1e1e1c;
+  --sidebar-primary-foreground: #f2efe8;
+  --sidebar-accent: #f2f1ed;
+  --sidebar-accent-foreground: #1e1e1c;
+  --sidebar-border: #e7e4dd;
+  --sidebar-ring: #b8b3a8;
+}
+
+.dark {
+  --background: #121211;
+  --foreground: #f4f2ed;
+
+  --card: #1a1a19;
+  --card-foreground: #f4f2ed;
+  --popover: #1a1a19;
+  --popover-foreground: #f4f2ed;
+
+  --primary: #f4f2ed;
+  --primary-foreground: #1a1a19;
+
+  --secondary: #242422;
+  --secondary-foreground: #f4f2ed;
+
+  --muted: #242422;
+  --muted-foreground: #a3a099;
+
+  --accent: #262624;
+  --accent-foreground: #f4f2ed;
+
+  --destructive: #f27b6e;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: #57544d;
+
+  --brand: #6d97ff;
+  --brand-foreground: #10131c;
+  --brand-soft: #1a2337;
+
+  --ink: #f4f2ed;
+  --paper: #1a1a19;
+  --sand: #1a1a19;
+  --line: rgb(255 255 255 / 12%);
+  --stone: #a3a099;
+  --stone-ink: #b8b5ac;
+  --control-border: rgb(255 255 255 / 40%);
+
+  --sidebar: #1a1a19;
+  --sidebar-foreground: #f4f2ed;
+  --sidebar-primary: #f4f2ed;
+  --sidebar-primary-foreground: #1a1a19;
+  --sidebar-accent: #262624;
+  --sidebar-accent-foreground: #f4f2ed;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #57544d;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border outline-ring/50;
+  }
+
+  * {
+    /* Hide scrollbars everywhere without taking scrolling away: wheel,
+       trackpad, touch and keyboard all still work. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A `grid` container without an explicit template at a given breakpoint
+     would otherwise size its single implicit column from its content, which
+     can push the page wider than a narrow viewport. Pinning implicit columns
+     to a shrinkable fraction keeps every stacked grid inside the gutter. */
+  .grid {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Respect the user's motion preference everywhere, including custom
+     animations declared above. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+}
+
+@layer components {
+  /* Page gutter used by every storefront section. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 84rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Editorial accent, used sparingly; stays in the sans family. */
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .text-eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Masked headline entrance. The wrapper clips, the child rises. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero-line > span {
+    display: block;
+    animation: line-up 0.9s var(--ease-out-quint) both;
+    animation-delay: var(--line-delay, 0ms);
+  }
+
+  /* Scroll reveal is only armed once the boot script opts in, so the page is
+     fully visible when JavaScript is unavailable. */
+  .js-motion .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s var(--ease-out-quint),
+      transform 0.8s var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js-motion .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Route transition wrapper (rendered by template.tsx). */
+  .page-enter {
+    animation: page-enter 0.42s var(--ease-out-quint) both;
+  }
+
+  /* Page hero entrance: children rise in sequence, never all at once. */
+  .hero-stagger > * {
+    animation: fade-up 0.55s var(--ease-out-quint) both;
+  }
+
+  .hero-stagger > :nth-child(1) {
+    animation-delay: 60ms;
+  }
+
+  .hero-stagger > :nth-child(2) {
+    animation-delay: 130ms;
+  }
+
+  .hero-stagger > :nth-child(3) {
+    animation-delay: 200ms;
+  }
+
+  .hero-stagger > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-linked progress line, progressive enhancement only. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      transform-origin: 0 50%;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-motion .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .hero-line > span,
+    .page-enter {
+      animation: none;
+    }
+
+    .hero-stagger > * {
+      animation: fade-in 0.2s ease both;
+      animation-delay: 0ms !important;
+    }
+
+    .marquee {
+      overflow-x: auto;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-track[data-clone="true"] {
+      display: none;
+    }
+  }
+
+  /* Print is a still page: scroll-driven layers must not stay hidden or
+     transformed on paper. */
+  @media print {
+    [data-parallax],
+    [data-scroll-line] {
+      transform: none !important;
+    }
+
+    [data-reveal-group] > *,
+    .js-motion .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* Consistent, visible keyboard focus that does not show on mouse clicks.
+     Solid brand, not a tint: brand at 45% over white is only 1.88:1, below the
+     3:1 a focus indicator needs. */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Long-form copy used by the editorial and legal pages. */
+  .prose-forma {
+    color: color-mix(in srgb, var(--foreground) 88%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .prose-forma > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-forma h2 {
+    margin-top: 2.4em;
+    color: var(--foreground);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .prose-forma h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-forma h3 {
+    margin-top: 1.8em;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-forma strong {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .prose-forma a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms ease;
+  }
+
+  .prose-forma a:hover {
+    text-decoration-color: var(--brand);
+  }
+
+  .prose-forma ul,
+  .prose-forma ol {
+    padding-left: 1.15rem;
+  }
+
+  .prose-forma ul {
+    list-style: disc;
+  }
+
+  .prose-forma ol {
+    list-style: decimal;
+  }
+
+  .prose-forma li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose-forma li::marker {
+    color: var(--stone);
+  }
+
+  .prose-forma hr {
+    margin-block: 2.2em;
+    border-color: var(--line);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Oversized decorative wordmarks. The fill stays transparent; only the
+     hairline stroke renders, so the mark reads as a watermark. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+  }
+
+  /* Hides native scroll snapping jank on iOS carousels. */
+  .scroll-snap-x {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+}

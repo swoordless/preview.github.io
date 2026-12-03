@@ -1,0 +1,16 @@
+name = "foldren-storefront"
+main = ".open-next/worker.js"
+upload_source_maps = false
+compatibility_date = "2026-11-19"
+# No no_handle_cross_request_promise_resolution: our compat date already defaults
+# to the corrected cross-request promise semantics (on since 2024-10-14). Disabling
+# it schedules continuations into a context that has already ended, which surfaces
+# as "Promise will never complete." and requests that hang until workerd cancels them.
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
